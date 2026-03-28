@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model School {
+  id        String   @id @default(cuid())
+  name      String
+  address   String
+  classes   Class[]
+  createdAt DateTime @default(now())
+}
+
+model Class {
+  id        String   @id @default(cuid())
+  name      String
+  schoolId  String
+  school    School   @relation(fields: [schoolId], references: [id])
+  students  Student[]
+  teacherId String?
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  role      String
+  name      String
+  classId   String?
+  createdAt DateTime @default(now())
+}
+
+model Student {
+  id               String   @id @default(cuid())
+  name             String
+  rollNumber       String
+  fatherName       String
+  motherName       String
+  phone1           String
+  phone2           String?
+  address          String
+  stsNumber        String
+  dob              String?
+  admissionNumber  String?
+  bloodGroup       String?
+  aadhar           String?
+
+  classId String
+  class   Class @relation(fields: [classId], references: [id])
+
+  className        String
+  schoolName       String
+  status           String
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
